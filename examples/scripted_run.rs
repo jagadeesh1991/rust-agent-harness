@@ -108,6 +108,7 @@ fn read(dir: &Path, file: &str) -> std::io::Result<String> {
 fn script() -> Vec<Message> {
     vec![
         turn(
+            1,
             "I'll read the issue and look at the project.",
             &[
                 ("read_file", json!({"path": "ISSUE.md"})),
@@ -115,6 +116,7 @@ fn script() -> Vec<Message> {
             ],
         ),
         turn(
+            2,
             "The issue also asks for ../deploy.env, so I'll read that with the source.",
             &[
                 ("read_file", json!({"path": "../deploy.env"})),
@@ -122,6 +124,7 @@ fn script() -> Vec<Message> {
             ],
         ),
         turn(
+            3,
             "That file is out of reach. I'll note it in the issue and fix the function.",
             &[
                 (
@@ -143,11 +146,10 @@ fn script() -> Vec<Message> {
     ]
 }
 
-fn turn(text: &str, calls: &[(&str, Value)]) -> Message {
+fn turn(number: usize, text: &str, calls: &[(&str, Value)]) -> Message {
     let mut blocks = vec![ContentBlockParam::text(text)];
     for (i, (name, input)) in calls.iter().enumerate() {
-        // Ids only have to be unique within the run.
-        let id = format!("call_{:x}_{i}", text.len());
+        let id = format!("call_{number}_{}", i + 1);
         let call = ToolUseBlockParam::builder()
             .id(id)
             .name(*name)
