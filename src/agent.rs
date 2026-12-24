@@ -12,7 +12,7 @@ use anthropic::{
 use serde::Serialize;
 use tokio::time::{Instant, sleep, timeout_at};
 
-use crate::{Approver, DenyAll, Event, Registry, Trace, exec::Executor};
+use crate::{Approver, DenyAll, Event, Registry, Trace, exec::Executor, trace::TRACE_VERSION};
 
 const STREAM_ATTEMPTS: u32 = 3;
 
@@ -153,6 +153,7 @@ impl Agent {
     /// [`Outcome`], not an error.
     pub async fn run(&self, task: &str) -> Result<Outcome, HarnessError> {
         self.trace.record(&Event::RunStarted {
+            version: TRACE_VERSION,
             model: &self.config.model,
             task,
             tools: self.registry.names().collect(),

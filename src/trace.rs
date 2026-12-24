@@ -14,10 +14,14 @@ use serde_json::Value;
 
 use crate::{Effect, Stop, TokenUsage};
 
+/// Version of the trace format. Raise it when an existing field changes meaning or goes away.
+pub const TRACE_VERSION: u32 = 1;
+
 #[derive(Serialize)]
 #[serde(tag = "event", rename_all = "snake_case")]
 pub enum Event<'a> {
     RunStarted {
+        version: u32,
         model: &'a str,
         task: &'a str,
         tools: Vec<&'static str>,

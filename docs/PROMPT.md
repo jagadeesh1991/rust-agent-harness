@@ -15,7 +15,7 @@ repositories, module numbers (A1 to I), phases and exit tests. Where this prompt
 disagree, stop and tell me.
 
 ABOUT THE PROJECT
-- Readers: me, as a reference, and <employers hiring for AI engineering>, who will judge my skills
+- Readers: me, as a reference, and employers hiring for AI engineering, who will judge my skills
   from it. They should be able to check every claim.
 - Every module works on software development tasks. The software factory in phase 5 uses the earlier
   modules, so build parts it can reuse.
@@ -28,8 +28,8 @@ DECISIONS ALREADY MADE
   only where a module compares models or I agree.
 - Site: agents.nayamgrid.com, a Rust Worker on Cloudflare with the harness in a Container.
 - Public visitors see recorded runs. Live runs need my login.
-- Budget: at most <amount> per session on model calls. Before a run that costs more than <amount>,
-  tell me the estimate and wait for my yes.
+- Budget: none for now. Use no paid model calls or services. If a step needs one, do the rest, say what
+  is missing and what it would cost, and mark the result "not measured".
 
 HOW TO WORK
 1. Restate the module's question and its exit test. If something only I can decide is missing, ask.

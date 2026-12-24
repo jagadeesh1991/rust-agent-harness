@@ -6,6 +6,7 @@
 mod agent;
 mod approval;
 mod exec;
+pub mod replay;
 mod tool;
 pub mod tools;
 mod trace;
@@ -13,4 +14,4 @@ mod trace;
 pub use agent::{Agent, Config, HarnessError, Limits, Outcome, Stop, TokenUsage};
 pub use approval::{Approver, Decision, DenyAll, StdinApprover};
 pub use tool::{DuplicateTool, Effect, Registry, Tool, ToolError};
-pub use trace::{Event, Trace};
+pub use trace::{Event, TRACE_VERSION, Trace};
