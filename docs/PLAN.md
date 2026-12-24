@@ -1,6 +1,12 @@
 # Plan: a public reference for building software with AI agents
 
-**Status:** approved; phase 0 in progress. Cloudflare facts were checked on 2026-12-24.
+**Status** on 2026-12-24 (Cloudflare facts were checked the same day):
+
+| Phase | Done | Missing |
+|---|---|---|
+| 0. Skeleton | Engine, CI, docs, site with a scripted replay | Deployment; a run on Claude (needs a budget) |
+| 1. Measurement | F1 and F3 in `agent-patterns` | A2 to A4 and F2 (need a budget) |
+| 2. Retrieval | B1, B2, B3, B5, B6, measured on ripgrep | B4 (needs a reranking model); B0 and B7 (need a budget) |
 
 **No paid services for now.** Model calls, Workers Paid and live runs wait until there is a budget. Until then,
 modules use scripted replies or free local models, and every page says which.
@@ -64,7 +70,7 @@ that can't be compared.
 | B2 | Code-aware chunks | Split by function and type with tree-sitter | Gain over B1 | 2 |
 | B3 | Hybrid search | Keyword (BM25) plus vector, merged | Gain on identifier queries | 2 |
 | B4 | Reranking | A second model orders the candidates | Gain against added latency | 2 |
-| B5 | Contextual retrieval | Add a short description to each chunk before indexing | Gain against indexing cost | 2 |
+| B5 | Contextual retrieval | Add file and type names to each chunk before indexing. Later: a description by a model | Does it help? | 2 |
 | B6 | Graph RAG | Graph of calls, types and modules | Gain on "what breaks if I change this?" | 2 |
 | B7 | Agentic RAG | The agent chooses among search, grep and read | Gain over the best fixed pipeline, and cost | 2 |
 
@@ -210,7 +216,7 @@ sites. Use the AI Gateway budget and a limit on concurrent containers for this p
 | Address | `agents.nayamgrid.com`, with previews at `agents-dev.nayamgrid.com` |
 | Visibility | Public after a check for secrets, MIT license. Private until then |
 | Budget | None for now |
-| Code to search in phase 2 | A mid-sized public Rust project with a permissive license, chosen at the start of the phase |
+| Code to search in phase 2 | ripgrep and its libraries: 33,762 lines without tests and doc comments, MIT or Unlicense |
 | Earlier projects | Not included |
 
 ## What a zero budget changes
