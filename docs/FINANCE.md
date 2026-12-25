@@ -1,6 +1,6 @@
 # Finance data engineering: five projects for the software factory
 
-**Status:** planned. The factory (H1 to H5 in the [plan](PLAN.md)) needs something real to work on. These five projects are
+**Status:** K1 works, in the repository `factory-sandbox`. The others are planned. The factory (H1 to H5 in the [plan](PLAN.md)) needs something real to work on. These five projects are
 its workload: agents take issues, change the code, and a person merges.
 
 ## Why finance data
@@ -25,7 +25,7 @@ its workload: agents take issues, change the code, and a person merges.
 **Order: K1, K2, K5, K4, K3.** K1 is small and gives K2 its ledger. K5 then creates the most interesting issues for the
 factory: "the bank renamed a column, repair the loader".
 
-**Java.** Much of the older software in finance is written in Java. So K1 has an extra task: a small Java batch job that
+**Java.** Much of the older software in finance is written in Java. So K1 will get an extra task: a small Java batch job that
 posts journal entries is moved to Rust by the agent. Both versions get the same 10,000 entries, and every difference counts
 as a failure. The Java job is only the starting point; new code stays in Rust.
 

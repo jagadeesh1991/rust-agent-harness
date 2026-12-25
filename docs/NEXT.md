@@ -72,10 +72,11 @@ Added because a program can check the result, and because they strengthen a use 
 | G4 | Tool supply chain | A scanner for MCP servers and skills: hidden instructions, too many rights, changes after approval | Attacks caught, false alarms | U3 |
 
 **Governance** has its own document: [seven modules and a review of the engine](GOVERNANCE.md). They are built with the use
-cases, not at the end, because an audit trail or a policy can hardly be added afterwards.
+cases, not at the end, because an audit trail or a policy can hardly be added afterwards. The audit trail
+(J2) works.
 
-**Finance data engineering** gives the factory its work: [five projects and 50 issues](FINANCE.md). The first two can be built
-before the factory exists.
+**Finance data engineering** gives the factory its work: [five projects and 50 issues](FINANCE.md). The journal entry
+engine (K1) works, and reconciliation (K2) can be built before the factory exists.
 
 **Later, if a phase finishes early:** an agent that writes fuzz targets, C to Rust migration, performance tuning with
 benchmarks as the judge, output forced into a grammar, code checked by a verifier such as Kani.

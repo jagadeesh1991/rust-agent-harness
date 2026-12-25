@@ -50,6 +50,10 @@ struct SourceOnly;
 
 #[async_trait]
 impl Approver for SourceOnly {
+    fn name(&self) -> String {
+        "source-only policy, version 1".into()
+    }
+
     async fn decide(&self, _: &str, _: Effect, input: &Value) -> Decision {
         let path = input["path"].as_str().unwrap_or_default();
         if path.starts_with("src/") && !path.contains("..") {
@@ -98,6 +102,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
         "{}\n\n{} turns, trace in {path}",
         outcome.text, outcome.turns
     );
+    println!("Agent-Run: {}", outcome.trace_head.ok_or("no trace")?);
     Ok(())
 }
 

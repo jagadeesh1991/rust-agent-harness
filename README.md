@@ -73,6 +73,8 @@ flowchart TD
 | Failures go back to the model, panics included | [`exec.rs`](src/exec.rs) | `failures_go_back_to_the_model` |
 | Files stay inside one directory | [`tools/fs.rs`](src/tools/fs.rs) | `file_tools_stay_inside_the_root` |
 | A trace can be replayed | [`trace.rs`](src/trace.rs) | `a_trace_can_be_replayed` |
+| An edited trace is noticed | [`audit.rs`](src/audit.rs) | `any_changed_byte_is_noticed` |
+| The trace names who approved a change | [`approval.rs`](src/approval.rs) | `the_trace_says_who_decided` |
 | Published replays are redacted | [`replay.rs`](src/replay.rs) | [`tests/replay.rs`](tests/replay.rs) |
 
 ## Add a tool

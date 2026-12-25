@@ -5,6 +5,7 @@
 
 mod agent;
 mod approval;
+pub mod audit;
 mod exec;
 pub mod replay;
 mod tool;

@@ -60,3 +60,10 @@ field in the replay, and the site shows it next to the run.
 parsing. They run in well under a second and cost nothing.
 **Rejected:** a trait around the model just for tests, which would leave the integration untested.
 **Not covered:** whether the live API accepts the requests. That needs a real run, which is still to do.
+
+## 10. A chain of hashes, not signatures
+
+**Why:** editing a trace becomes visible, with one small dependency and no key to protect.
+**Rejected:** signing each line. The key would be on the same machine as the agent, so whoever can edit the trace could
+also sign it. Keeping the head in another place gives the same protection with less.
+**Consequence:** without the head, a trace that was written again as a whole passes. `verify-trace` says so each time.

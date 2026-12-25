@@ -26,20 +26,40 @@ It removes:
 
 It never copies thinking blocks, signatures or message ids.
 
+## Check that a trace is unchanged
+
+```sh
+cargo run --bin verify-trace -- trace-123.jsonl <head>
+```
+
+Each line holds the SHA-256 hash of the line before it, in `prev`. The hash of the last line is the *head*. A run prints
+it as `Agent-Run: <head>`. Keep that line somewhere else, for example at the end of the commit message with the agent's
+work, next to `Reviewed-by:`. The program exits with 0 if the trace is intact, 1 if it was changed, and 2 if it can't be read.
+
+| Change | Without the head | With the head |
+|---|---|---|
+| A line was edited, moved or deleted in the middle | Found | Found |
+| The last line was edited, or lines are missing at the end | A missing end is only a warning; an edit isn't found | Found |
+| The whole file was written again with a new chain | Not found | Found |
+
+**What it doesn't prove:** that the trace was true when it was written. A changed harness can log anything. And the head is
+only as safe as the place where you keep it: someone who can rewrite the Git history can replace it too.
+
 ## Trace format, version 1
 
-Every line has `ts_ms` (Unix time in milliseconds) and `event`.
+Every line has `ts_ms` (Unix time in milliseconds), `prev` (see above) and `event`.
 
 | Event | Fields | Written |
 |---|---|---|
 | `run_started` | `version`, `model`, `task`, `tools` | first |
 | `model_reply` | `turn`, `message` (the API's reply) | after each reply |
+| `approval_decided` | `id`, `name`, `input`, `approver`, `allowed`, `reason` | when a person or policy decided about a call that needs approval |
 | `tool_started` | `id`, `name`, `effect`, `input` | after approval, before the tool runs |
 | `tool_finished` | `id`, `name`, `is_error`, `output`, `attempts`, `elapsed_ms` | after each call, also for calls that never started |
 | `run_finished` | `stop`, `turns`, `usage` | last; missing if the process crashed or the run failed |
 
 A `tool_started` without a `tool_finished` means that the call was in progress when the run ended, so its
-outcome is unknown. `elapsed_ms` includes the wait for approval.
+outcome is unknown. A replay leaves out `approval_decided`, because it can name a person. `elapsed_ms` includes the wait for approval.
 
 ## Replay format, version 1
 

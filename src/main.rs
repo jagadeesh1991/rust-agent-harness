@@ -52,5 +52,11 @@ async fn run(dir: &str, task: &str) -> Result<Stop, Box<dyn Error>> {
         outcome.turns,
         outcome.usage.total()
     );
+    if let Some(head) = &outcome.trace_head {
+        eprintln!(
+            "To prove later that the trace is unchanged, keep this line, for example in a commit:"
+        );
+        eprintln!("Agent-Run: {head}");
+    }
     Ok(outcome.stop)
 }

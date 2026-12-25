@@ -9,6 +9,7 @@
 | [`tool.rs`](../src/tool.rs) | The `Tool` trait, effects, the registry | nothing else |
 | [`approval.rs`](../src/approval.rs) | The `Approver` trait: deny all, or ask on the terminal | effects |
 | [`trace.rs`](../src/trace.rs) | Appends events as JSONL | event types |
+| [`audit.rs`](../src/audit.rs) | Checks the chain of hashes in a trace | the hash and `prev` |
 | [`replay.rs`](../src/replay.rs) | Turns a trace into a redacted file for publishing | the trace format |
 | [`tools/`](../src/tools) | File tools confined to one directory | `Tool` |
 

@@ -28,6 +28,10 @@ struct AllowAll;
 
 #[async_trait]
 impl Approver for AllowAll {
+    fn name(&self) -> String {
+        "allow-all".into()
+    }
+
     async fn decide(&self, _: &str, _: Effect, _: &Value) -> Decision {
         Decision::Allow
     }
@@ -329,7 +333,13 @@ async fn deadline_interrupts_a_running_tool_and_is_traced() {
         .collect();
     assert_eq!(
         names,
-        ["run_started", "model_reply", "tool_started", "run_finished"]
+        [
+            "run_started",
+            "model_reply",
+            "approval_decided",
+            "tool_started",
+            "run_finished"
+        ]
     );
 }
 
