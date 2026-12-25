@@ -34,8 +34,8 @@ Rust sets this portfolio apart, but it doesn't show that skill.
 | 3 | **Hybrid search** with reranking | 5 | 600 questions, seven systems | Nothing | Works, measured |
 | 4 | **Graph RAG** on calls between functions | 3 | "Who uses it?" questions | Nothing | Works, measured |
 | 5 | **LLM gateway:** routing, fallback, retries, budgets | 4 | Injected failures; requests lost, budget overrun | Nothing | [Works](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/gateway) |
-| 6 | **Semantic cache** that refuses unsafe hits | 4 | Wrong hits against cost saved, over all thresholds | Nothing | Next |
-| 7 | **Guardrails:** secrets and personal data | 5 | Planted secrets caught, false alarms | Nothing | Planned |
+| 6 | **Semantic cache** that refuses unsafe hits | 4 | Wrong hits against cost saved, over all thresholds | Nothing | [Measured: not safe enough](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/semantic-cache) |
+| 7 | **Guardrails:** secrets and personal data | 5 | Planted secrets caught, false alarms | Nothing | Next |
 | 8 | **Tracing:** cost, latency, cause of failure | 5 | Planted faults found | Nothing | Partly, in `rust-agent-harness` |
 | 9 | **Text-to-SQL** on the [journal engine](FINANCE.md) | 4 | Same rows as the reference query; no write gets through | Local model | Planned |
 | 10 | **Document extraction:** invoice to journal entry | 6 | Fields right; wrong entries posted | Local model | Planned |
