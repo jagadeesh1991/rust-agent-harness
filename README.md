@@ -120,6 +120,7 @@ descriptions. `EFFECT` has no default, because it decides how the tool is treate
 | [Decisions](docs/DECISIONS.md) | Why it is built this way, and what was rejected |
 | [Traces and replays](docs/TRACES.md) | The two file formats, redaction, and how to publish a run |
 | [Plan](docs/PLAN.md) | The larger project: RAG, agents, several agents, evals, security, a software factory |
+| [Next level](docs/NEXT.md) | Proposed use cases, concept coverage, and a prompt to refine them |
 | [Prompts](docs/PROMPT.md) | The prompts used to build it with Claude Code |
 
 ## Limits
