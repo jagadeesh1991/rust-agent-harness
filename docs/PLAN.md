@@ -1,11 +1,11 @@
 # Plan: a public reference for building software with AI agents
 
 **Status** on 2026-12-25 (Cloudflare facts were checked the day before). The proposal for what comes next is
-[NEXT.md](NEXT.md).
+[NEXT.md](NEXT.md), and the order of the projects is in [PROJECTS.md](PROJECTS.md).
 
 | Phase | Done | Missing |
 |---|---|---|
-| 0. Skeleton | Engine, CI, docs, site with a scripted replay | Deployment; a run on Claude (needs a budget) |
+| 0. Skeleton | Engine, CI, docs, [site](https://agents.nayamgrid.com) with a scripted replay | A run on Claude (needs a budget) |
 | 1. Measurement | F1 and F3 in `agent-patterns` | A2 to A4 and F2 (need a budget) |
 | 2. Retrieval | B1 to B6, measured on ripgrep | B0 and B7 (need a budget or a local model) |
 
