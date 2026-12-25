@@ -64,15 +64,15 @@ fn failed(path: &str, error: io::Error) -> ToolError {
 #[derive(Deserialize, JsonSchema)]
 pub struct PathInput {
     /// Path relative to the working directory, such as src/main.rs. Use . for the directory itself.
-    path: String,
+    pub path: String,
 }
 
 #[derive(Deserialize, JsonSchema)]
 pub struct WriteInput {
     /// Path relative to the working directory. Its parent directory must exist.
-    path: String,
+    pub path: String,
     /// The complete new contents of the file.
-    contents: String,
+    pub contents: String,
 }
 
 pub struct ReadFile(pub Root);

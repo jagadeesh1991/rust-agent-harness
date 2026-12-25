@@ -2,4 +2,4 @@
 
 mod fs;
 
-pub use fs::{ListDir, ReadFile, Root, WriteFile};
+pub use fs::{ListDir, PathInput, ReadFile, Root, WriteFile, WriteInput};
