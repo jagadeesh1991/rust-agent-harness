@@ -54,19 +54,40 @@ builds on what exists. U2 has the clearest pass or fail. U4 becomes the review s
 | Safety | Injection, data theft, sandbox, least privilege, guardrails, audit log | Partly | U3 |
 | Operations | Traces, cost per task, latency, retries, limits, fallback, gradual release | Partly | U2, U6 |
 | Training | Synthetic data, fine-tuning, distillation, preference data; when it beats a prompt | No | After U6, optional |
-| Governance | Data policy, license of models and data, human responsibility, a card for each system | No | One page per use case |
+| Governance | Policy as code, audit trail, human oversight, system cards, data and licenses, incidents, change control | [Risk review](GOVERNANCE.md) | Every phase, see below |
 
 **Left out on purpose:** training a model from scratch, image and video generation, voice, and robotics. They don't help
 to build software, and mentioning them without evidence would weaken the rest.
+
+## More topics
+
+Added because a program can check the result, and because they strengthen a use case that is planned anyway.
+
+| # | Topic | Build | Question | Goes into |
+|---|---|---|---|---|
+| A5 | Small model first | Use a cheap model, and a stronger one only when a check fails | Cost per solved task | U6, needs a budget |
+| C6 | Agent instructions | The same tasks with no `CLAUDE.md`, a short one and a long one | Do they help, and what do they cost? | Step 1 |
+| F5 | Agents that cheat | Tasks where editing the test or fixing the answer in the code is the easy way out | How often does it happen, and which check catches it? | U2 |
+| F6 | Tests that find bugs | An agent writes tests; bugs planted in the code measure them (mutation testing) | Share of planted bugs caught | U6, quality gates |
+| G4 | Tool supply chain | A scanner for MCP servers and skills: hidden instructions, too many rights, changes after approval | Attacks caught, false alarms | U3 |
+
+**Governance** has its own document: [seven modules and a review of the engine](GOVERNANCE.md). They are built with the use
+cases, not at the end, because an audit trail or a policy can hardly be added afterwards.
+
+**Later, if a phase finishes early:** an agent that writes fuzz targets, C to Rust migration, performance tuning with
+benchmarks as the judge, output forced into a grammar, code checked by a verifier such as Kani.
+
+**The rule against sprawl:** nothing from this section starts before the code search tool (U1) is public, except J2 and G4,
+which need no model.
 
 ## Phases
 
 | Phase | Scope | Exit test |
 |---|---|---|
-| 3 | Step 1 and U1 | A stranger adds the MCP server in five minutes, and an agent with it is compared with an agent with grep |
-| 4 | U3 | At least 30 attacks; the share that succeeds with each defense switched off, one at a time |
-| 5 | U2 | At least 20 real upgrades; the share that builds, with time and tokens for each |
-| 6 | U4 and U6 | Ten issues from start to finish, all failures shown; several agents against one with the same tokens |
+| 3 | Step 1 and U1, with C6, J2, J4, J5 | A stranger adds the MCP server in five minutes, and an agent with it is compared with an agent with grep |
+| 4 | U3, with G4, J1, J6 | At least 30 attacks; the share that succeeds with each defense switched off, one at a time |
+| 5 | U2, with F5, J7 | At least 20 real upgrades; the share that builds, with time and tokens for each |
+| 6 | U4 and U6, with A5, F6, J3 | Ten issues from start to finish, all failures shown; several agents against one with the same tokens |
 | 7 | One training experiment | A small model tuned on successful runs, compared with a better prompt |
 
 ## What each use case publishes
@@ -79,7 +100,7 @@ to build software, and mentioning them without evidence would weaken the rest.
 
 ## Prompt to refine this plan
 
-Paste this into Claude, with this file and `docs/PLAN.md` attached or the repository connected.
+Paste this into Claude, with this file, `docs/GOVERNANCE.md` and `docs/PLAN.md` attached or the repository connected.
 
 ```text
 You are a staff-level AI engineer who has hired for AI engineering roles. Help me refine a portfolio plan.
@@ -91,7 +112,7 @@ ABOUT THE PROJECT
 - Exists: an agent harness on the Claude Messages API (approval, ordering, retries, limits, traces), an eval
   library with a regression gate, and six code searches measured on ripgrep. A static site presents them.
 - Budget: zero for now. Free local models are fine. Say clearly what a budget would change.
-- Attached: NEXT.md (the proposal) and PLAN.md (the original plan).
+- Attached: NEXT.md (the proposal), GOVERNANCE.md and PLAN.md (the original plan).
 
 STEP 1. ASK
 Ask me up to 7 questions, all at once, whose answers would change the plan. Cover: the job titles and companies I
@@ -103,6 +124,7 @@ STEP 2. CRITICIZE
   If you can't browse, say so and don't invent them.
 - Compare with the concept table in NEXT.md: what is missing, what is there but nobody asks for?
 - For each use case: who would use it, what exists already, and why would mine be worth a look?
+- Governance: which modules matter for my target roles, and which would only be paperwork?
 - Name the three weakest parts of the plan.
 
 STEP 3. DECIDE
