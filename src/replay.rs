@@ -111,6 +111,8 @@ enum TraceEvent {
         turn: u32,
         message: TraceMessage,
     },
+    /// The name of a person can be in it, so nothing of it is published.
+    ApprovalDecided {},
     ToolStarted {
         id: String,
         effect: String,
@@ -196,6 +198,7 @@ impl Replay {
                 TraceEvent::ModelReply { turn, message } => {
                     replay.steps.push(reply(at_ms, turn, message, redactor));
                 }
+                TraceEvent::ApprovalDecided {} => {}
                 TraceEvent::ToolStarted { id, effect } => {
                     effects.insert(id, effect);
                 }

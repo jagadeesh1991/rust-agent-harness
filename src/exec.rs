@@ -40,7 +40,7 @@ impl Executor<'_> {
     async fn run_one(&self, call: &ToolUseBlock) -> io::Result<ToolResultBlockParam> {
         let started = Instant::now();
         let mut attempts = 0;
-        let result = match self.admit(call).await {
+        let result = match self.admit(call).await? {
             Ok(tool) => {
                 self.trace.record(&Event::ToolStarted {
                     id: &call.id,
@@ -70,26 +70,43 @@ impl Executor<'_> {
         })
     }
 
-    /// Looks up the tool, validates the input, then asks for approval if the tool needs it.
-    async fn admit(&self, call: &ToolUseBlock) -> Result<&dyn ErasedTool, String> {
+    /// Looks up the tool, validates the input, then asks for approval if the tool needs it. The inner
+    /// `Err` is the reason not to run the call.
+    async fn admit(&self, call: &ToolUseBlock) -> io::Result<Result<&dyn ErasedTool, String>> {
         let Some(tool) = self.registry.get(&call.name) else {
             let names: Vec<_> = self.registry.names().collect();
-            return Err(format!(
+            return Ok(Err(format!(
                 "Unknown tool {:?}. Available: {}",
                 call.name,
                 names.join(", ")
-            ));
+            )));
         };
-        tool.validate(call)?;
-        if tool.effect().needs_approval()
-            && let Decision::Deny(reason) = self
-                .approver
-                .decide(&call.name, tool.effect(), &call.input)
-                .await
-        {
-            return Err(format!("Not run: {reason}"));
+        if let Err(reason) = tool.validate(call) {
+            return Ok(Err(reason));
         }
-        Ok(tool)
+        if !tool.effect().needs_approval() {
+            return Ok(Ok(tool));
+        }
+        let decision = self
+            .approver
+            .decide(&call.name, tool.effect(), &call.input)
+            .await;
+        let reason = match &decision {
+            Decision::Allow => None,
+            Decision::Deny(reason) => Some(reason.as_str()),
+        };
+        self.trace.record(&Event::ApprovalDecided {
+            id: &call.id,
+            name: &call.name,
+            input: &call.input,
+            approver: &self.approver.name(),
+            allowed: decision == Decision::Allow,
+            reason,
+        })?;
+        Ok(match reason {
+            None => Ok(tool),
+            Some(reason) => Err(format!("Not run: {reason}")),
+        })
     }
 }
 

@@ -3,7 +3,7 @@
 Governance answers three questions about an AI system: who decides what it may do, how do we know what it did, and what
 happens when it goes wrong? Documents alone can't answer them. So each topic here is something to build, with a test.
 
-**Status:** J1 to J7 are planned. The [risk review](#risk-review-of-ai-harness) below describes the engine as it is today.
+**Status:** J2 works: see [how to check a trace](TRACES.md#check-that-a-trace-is-unchanged). The others are planned. The [risk review](#risk-review-of-ai-harness) below describes the engine as it is today.
 
 ## Modules
 
@@ -17,8 +17,8 @@ happens when it goes wrong? Documents alone can't answer them. So each topic her
 | J6 | Incident response | A stop switch, an alarm on unusual behavior, a report made from the trace | How long from alarm to stop, and what still ran? | 4 |
 | J7 | Change control | A new model or prompt version must pass the evals before use, and can be rolled back | Is a worse version stopped? | 5 |
 
-**Start with J2.** The engine already records every step, no model is needed, and the test is clear: change one byte
-and the check must fail.
+**J2 is built.** A test changes every single byte of a trace, one at a time, and each change is noticed. It also records who
+approved or denied each change. The link to a commit is a line that the program prints; nothing forces people to add it.
 
 ## Frameworks
 
@@ -51,14 +51,14 @@ The engine against the OWASP list, by reading its code and tests. This is a self
 | ASI07 Messages between agents | Not applicable yet | One agent only |
 | ASI08 Cascading failures | Partly | Limits on turns, tokens and time; unsafe actions are never repeated. Nothing limits several runs together |
 | ASI09 Misplaced human trust | Partly | People see the real input before approving. Nothing checks whether they read it |
-| ASI10 Rogue agents | Partly | Every step is recorded and limits end each run. There is no alarm, and no stop switch besides ending the process |
+| ASI10 Rogue agents | Partly | Every step is recorded and limits end each run. Edits to the record are noticed. There is no alarm, and no stop switch besides ending the process |
 
 The most important gap is ASI03: the agent should have fewer rights than the person who starts it.
 
 ## Exercises
 
 1. The agent wrote a file it should not have. Using only a trace, find out who approved it, and what the model had read
-   before. What is missing?
+   before. Which of these facts does the trace prove, and which does it only claim?
 2. Write the rule "may write under `src/`, but never to a file named `*.env`" as an `Approver`. How do you test that nothing
    gets around it?
 3. Choose one use case from [NEXT.md](NEXT.md). Who is harmed if it is wrong, and who notices first?

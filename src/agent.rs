@@ -107,6 +107,8 @@ pub struct Outcome {
     pub text: String,
     pub turns: u32,
     pub usage: TokenUsage,
+    /// See [`Trace::head`].
+    pub trace_head: Option<String>,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -163,6 +165,7 @@ impl Agent {
             text: String::new(),
             turns: 0,
             usage: TokenUsage::default(),
+            trace_head: None,
         };
         let deadline = Instant::now() + self.config.limits.deadline;
         if let Ok(stop) = timeout_at(deadline, self.drive(task, &mut outcome)).await {
@@ -173,6 +176,7 @@ impl Agent {
             turns: outcome.turns,
             usage: outcome.usage,
         })?;
+        outcome.trace_head = self.trace.head();
         Ok(outcome)
     }
 

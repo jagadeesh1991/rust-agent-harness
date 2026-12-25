@@ -17,5 +17,14 @@ jobs:
       - run: cargo test --locked
       - name: Demo run and replay
         run: |
-          cargo run --locked --example scripted_run -- trace-ci.jsonl
+          cargo run --locked --example scripted_run -- trace-ci.jsonl | tee run.txt
           cargo run --locked --bin publish-trace -- trace-ci.jsonl replay.json "CI"
+      - name: The trace is intact, and a changed one is noticed
+        run: |
+          head=$(sed -n 's/^Agent-Run: //p' run.txt)
+          cargo run --locked --bin verify-trace -- trace-ci.jsonl "$head"
+          sed 's/"allowed":false/"allowed":true/' trace-ci.jsonl > changed.jsonl
+          ! cmp -s trace-ci.jsonl changed.jsonl
+          status=0
+          cargo run --locked --bin verify-trace -- changed.jsonl "$head" || status=$?
+          [ "$status" -eq 1 ]
