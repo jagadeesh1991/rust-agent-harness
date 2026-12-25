@@ -1,0 +1,129 @@
+# Next level: from techniques to use cases
+
+**Status:** proposal, to be refined with the [prompt](#prompt-to-refine-this-plan) at the end. The
+[plan](PLAN.md) stays valid; this document changes the order and adds what it lacks.
+
+## What is missing now
+
+The project shows an agent loop, an eval library, and measured code search. Three things keep it from being convincing:
+
+1. **No real model has run in it.** Agent results are scripted, because the budget is zero.
+2. **Nobody can use it for their own work.** It is a study, not a tool.
+3. **Techniques stand alone.** Employers hire people who combine them and defend the trade-offs.
+
+## Step 1: a free model
+
+Run a small open-weight coding model on the CPU, with `llama.cpp` as the server. It is slow and weaker than
+Claude. But it is a real model: it makes real mistakes, falls for real attacks, and gives results that vary. That
+turns five waiting modules into measurements at no cost: structured output (A2), agentic search (B7), prompt injection
+(G1), sub-agents (D1), and evals of varying results (F1).
+
+To check first: which model fits in 16 GB of memory at a usable speed, its license, and whether the server speaks the
+Claude Messages API well enough for `ai-harness`. If not, the harness needs a small adapter.
+
+Every page must name the model. A result for a small model says nothing about Claude.
+
+## Use cases
+
+Each use case is a tool that solves a real problem, and has a score that a program can check.
+
+| # | Use case | Checked by | Concepts it proves | Cost |
+|---|---|---|---|---|
+| U1 | **Code search for coding agents.** An MCP server that anyone can add to their client | Answers found; tokens saved against grep | RAG, choosing the search by question, MCP, tool design | Free |
+| U2 | **Upgrade agent.** Raises a dependency, then repairs the code until it builds | Compiler and tests | Coding agent, sandbox, planning, memory, resume | Local model, later Claude |
+| U3 | **Agent attack range.** A set of attacks to run against any agent | Did the secret get out? | Prompt injection, least privilege, guardrails, red teaming | Free to local |
+| U4 | **Pull request reviewer.** Finds bugs in a change | Known bugs, taken from later fixes in git history | Several agents, LLM judge, false alarms | Local model, later Claude |
+| U5 | **Failure investigator.** Reads the logs of a failed build and names the cause | Planted failures | Long contexts, compaction, hypotheses, observability | Local model, later Claude |
+| U6 | **Software factory.** Issue in, reviewed pull request out | Tests, and the share that a person merges | All of the above | Claude |
+
+**Recommendation: U1, U3, U2, then U6.** U1 is useful to strangers within one phase. U3 is rare in portfolios and
+builds on what exists. U2 has the clearest pass or fail. U4 becomes the review step of U6. U5 is optional.
+
+## Concept coverage
+
+| Area | Concepts | Now | Comes with |
+|---|---|---|---|
+| Models | Tokens, sampling, reasoning effort, choosing a model, small and large models combined | Partly | Step 1, U2 |
+| Prompts | Instructions, examples, structured output, versioned prompts, automatic optimization | No | Step 1, U6 |
+| Context | Budgets, caching, compaction, memory, skills that load on demand | Caching | U2, U5 |
+| Retrieval | Chunks, embeddings, keywords, hybrid, reranking, graph, agentic, citations, "I don't know" | Mostly | U1 |
+| Tools | Schemas, effects, errors, approval, MCP server and client, permissions | Mostly | U1 |
+| Agents | Loop, planning, reflection, stopping, resume after a crash | Loop | U2 |
+| Several agents | Orchestrator, writer and reviewer, voting, handing over context, when **not** to use them | No | U4, U6 |
+| Evals | Datasets, graders, intervals, judges, judging the path and not only the result, gates | Mostly | Step 1, U4 |
+| Safety | Injection, data theft, sandbox, least privilege, guardrails, audit log | Partly | U3 |
+| Operations | Traces, cost per task, latency, retries, limits, fallback, gradual release | Partly | U2, U6 |
+| Training | Synthetic data, fine-tuning, distillation, preference data; when it beats a prompt | No | After U6, optional |
+| Governance | Data policy, license of models and data, human responsibility, a card for each system | No | One page per use case |
+
+**Left out on purpose:** training a model from scratch, image and video generation, voice, and robotics. They don't help
+to build software, and mentioning them without evidence would weaken the rest.
+
+## Phases
+
+| Phase | Scope | Exit test |
+|---|---|---|
+| 3 | Step 1 and U1 | A stranger adds the MCP server in five minutes, and an agent with it is compared with an agent with grep |
+| 4 | U3 | At least 30 attacks; the share that succeeds with each defense switched off, one at a time |
+| 5 | U2 | At least 20 real upgrades; the share that builds, with time and tokens for each |
+| 6 | U4 and U6 | Ten issues from start to finish, all failures shown; several agents against one with the same tokens |
+| 7 | One training experiment | A small model tuned on successful runs, compared with a better prompt |
+
+## What each use case publishes
+
+1. **The tool,** with installation in under five minutes.
+2. **One result table** with a simpler baseline and intervals.
+3. **A design page:** the problem, the options, the decision, what failed.
+4. **A two-minute demo** as a replay.
+5. **Interview notes:** five likely questions with answers that point to code and numbers.
+
+## Prompt to refine this plan
+
+Paste this into Claude, with this file and `docs/PLAN.md` attached or the repository connected.
+
+```text
+You are a staff-level AI engineer who has hired for AI engineering roles. Help me refine a portfolio plan.
+Be technical and direct. Tell me when an idea is weak.
+
+ABOUT THE PROJECT
+- Goal: get hired as an AI engineer, and learn by building. Readers are hiring managers and senior engineers.
+- Everything is in Rust. Subject: AI for software development.
+- Exists: an agent harness on the Claude Messages API (approval, ordering, retries, limits, traces), an eval
+  library with a regression gate, and six code searches measured on ripgrep. A static site presents them.
+- Budget: zero for now. Free local models are fine. Say clearly what a budget would change.
+- Attached: NEXT.md (the proposal) and PLAN.md (the original plan).
+
+STEP 1. ASK
+Ask me up to 7 questions, all at once, whose answers would change the plan. Cover: the job titles and companies I
+target, hours per week, my deadline, my experience, which concepts I can't explain yet, and what I may publish.
+For each, give the answer you would assume. If I say "assume", continue with those.
+
+STEP 2. CRITICIZE
+- Look up at least 10 current job postings for my target roles. List the skills they ask for, with counts and links.
+  If you can't browse, say so and don't invent them.
+- Compare with the concept table in NEXT.md: what is missing, what is there but nobody asks for?
+- For each use case: who would use it, what exists already, and why would mine be worth a look?
+- Name the three weakest parts of the plan.
+
+STEP 3. DECIDE
+Choose at most 3 use cases and put them in order. For each one:
+- the problem in one sentence, and the user
+- the smallest version that is worth showing
+- the baseline, the metric, where the test data comes from, and how many tasks are needed to see a difference
+- the concepts it proves, and the interview questions it lets me answer
+- what can go wrong, and the sign that I should stop
+- cost: free, local model, or paid with an estimate
+List what you cut, and why.
+
+STEP 4. PLAN
+- Phases of 1 to 3 weeks at my hours. Each ends with something public and an exit test that can fail.
+- The first two weeks as tasks of at most half a day, each with a check that shows it is done.
+- What to put on my CV and in the first screen of the README after each phase, using only results that exist by then.
+
+RULES
+- Never invent results, job requirements, or experience that I don't have.
+- Prefer fewer, deeper projects to more topics.
+- Mark every assumption. Check current model names, prices and APIs in official documentation.
+- Give one recommendation, not a list of options.
+- Finish with a complete new version of NEXT.md.
+```
