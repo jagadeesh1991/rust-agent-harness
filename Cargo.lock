@@ -24,6 +24,7 @@ dependencies = [
  "anthropic",
  "async-trait",
  "futures",
+ "http",
  "regex",
  "schemars",
  "serde",

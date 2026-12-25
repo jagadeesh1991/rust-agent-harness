@@ -7,7 +7,7 @@ The loop itself is short. This project is about everything around it that decide
 be trusted: what runs in parallel, what needs approval, what may be retried, when to stop, and how to
 prove afterwards what happened.
 
-> **Status.** The engine works and has 22 tests, which run against the SDK's mock API. It has not yet been
+> **Status.** The engine works and has 34 tests, which run against the SDK's mock API. It has not yet been
 > run against the live Claude API. It is phase 0 of a [larger plan](docs/PLAN.md): a public reference
 > for building software with AI agents.
 
@@ -76,6 +76,7 @@ flowchart TD
 | An edited trace is noticed | [`audit.rs`](src/audit.rs) | `any_changed_byte_is_noticed` |
 | The trace names who approved a change | [`approval.rs`](src/approval.rs) | `the_trace_says_who_decided` |
 | Published replays are redacted | [`replay.rs`](src/replay.rs) | [`tests/replay.rs`](tests/replay.rs) |
+| A trace explains why a run failed, was slow or was expensive | [`explain.rs`](src/explain.rs) | [`tests/explain.rs`](tests/explain.rs), [measured](docs/TRACES.md#does-it-find-the-cause) |
 
 ## Add a tool
 

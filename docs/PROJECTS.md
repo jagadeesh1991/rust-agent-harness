@@ -36,7 +36,7 @@ Rust sets this portfolio apart, but it doesn't show that skill.
 | 5 | **LLM gateway:** routing, fallback, retries, budgets | 4 | Injected failures; requests lost, budget overrun | Nothing | [Works](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/gateway) |
 | 6 | **Semantic cache** that refuses unsafe hits | 4 | Wrong hits against cost saved, over all thresholds | Nothing | [Measured: not safe enough](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/semantic-cache) |
 | 7 | **Guardrails:** secrets and personal data | 5 | Planted secrets caught, false alarms | Nothing | [Works, measured](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/guardrails) |
-| 8 | **Tracing:** cost, latency, cause of failure | 5 | Planted faults found | Nothing | Next. Partly, in `rust-agent-harness` |
+| 8 | **Tracing:** cost, latency, cause of failure | 5 | Planted faults found | Nothing | [Works, measured](TRACES.md#explain-a-run) |
 | 9 | **Text-to-SQL** on the [journal engine](FINANCE.md) | 4 | Same rows as the reference query; no write gets through | Local model | Planned |
 | 10 | **Document extraction:** invoice to journal entry | 6 | Fields right; wrong entries posted | Local model | Planned |
 | 11 | **Answers with citations** that can say "I don't know" | 6 | Citation supports the answer; refusals on questions without one | Local model | Search part works |

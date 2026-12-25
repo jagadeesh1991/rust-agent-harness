@@ -191,7 +191,7 @@ impl Agent {
         let mut params = self.first_request(task);
 
         while outcome.turns < limits.max_turns {
-            let mut reply = self.request(&params).await?;
+            let mut reply = self.request(&params, outcome.turns + 1).await?;
             outcome.turns += 1;
             outcome.usage.add(&reply.usage);
             outcome.text = reply.text().to_string();
@@ -253,22 +253,44 @@ impl Agent {
 
     /// Gets one complete reply. The SDK retries requests that fail to start, but not streams that
     /// break off. Those are safe to repeat here, because no tool has run yet.
-    async fn request(&self, params: &MessageCreateParams) -> Result<Message, HarnessError> {
+    async fn request(
+        &self,
+        params: &MessageCreateParams,
+        turn: u32,
+    ) -> Result<Message, HarnessError> {
+        let failed = |error: &dyn std::error::Error, will_retry| {
+            self.trace.record(&Event::RequestFailed {
+                turn,
+                error: &error.to_string(),
+                will_retry,
+            })
+        };
         let mut attempt = 1;
         loop {
-            let stream = self
+            let started = self
                 .client
                 .messages()
                 .create_stream(params)
                 .accumulate()
-                .await?;
+                .await;
+            let stream = match started {
+                Ok(stream) => stream,
+                Err(error) => {
+                    failed(&error, false)?;
+                    return Err(error.into());
+                }
+            };
             match stream.final_message().await {
                 Ok(message) => return Ok(message),
                 Err(error) if attempt < STREAM_ATTEMPTS && is_transient(&error) => {
+                    failed(&error, true)?;
                     sleep(Duration::from_secs(1) * attempt).await;
                     attempt += 1;
                 }
-                Err(error) => return Err(error.into()),
+                Err(error) => {
+                    failed(&error, false)?;
+                    return Err(error.into());
+                }
             }
         }
     }

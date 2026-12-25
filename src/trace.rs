@@ -9,6 +9,8 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
+use tokio::time::Instant;
+
 use anthropic::types::messages::Message;
 use serde::Serialize;
 use serde_json::Value;
@@ -29,6 +31,13 @@ pub enum Event<'a> {
     },
     /// The complete reply, which is enough to replay the run.
     ModelReply { turn: u32, message: &'a Message },
+    /// A request that failed, or whose reply broke off. If it isn't repeated, the run ends here, without
+    /// `run_finished`. Repeats inside the SDK, for example after a 429, are not visible.
+    RequestFailed {
+        turn: u32,
+        error: &'a str,
+        will_retry: bool,
+    },
     /// Who allowed or denied a call that needs approval, and why.
     ApprovalDecided {
         id: &'a str,
@@ -68,6 +77,10 @@ struct Chain {
     writer: Box<dyn Write + Send>,
     /// Hash of the last line.
     head: String,
+    /// Wall-clock time at the start. Later times are counted from here with a clock that never jumps, so
+    /// that differences are real durations.
+    start: SystemTime,
+    clock: Instant,
 }
 
 impl Trace {
@@ -79,6 +92,8 @@ impl Trace {
         Self(Some(Mutex::new(Chain {
             writer: Box::new(writer),
             head: audit::START.into(),
+            start: SystemTime::now(),
+            clock: Instant::now(),
         })))
     }
 
@@ -105,7 +120,7 @@ impl Trace {
         }
         let Some(chain) = &self.0 else { return Ok(()) };
         let mut chain = chain.lock().unwrap_or_else(|e| e.into_inner());
-        let ts_ms = SystemTime::now()
+        let ts_ms = (chain.start + chain.clock.elapsed())
             .duration_since(UNIX_EPOCH)
             .unwrap_or_default()
             .as_millis();

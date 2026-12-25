@@ -11,6 +11,7 @@
 | [`trace.rs`](../src/trace.rs) | Appends events as JSONL | event types |
 | [`audit.rs`](../src/audit.rs) | Checks the chain of hashes in a trace | the hash and `prev` |
 | [`replay.rs`](../src/replay.rs) | Turns a trace into a redacted file for publishing | the trace format |
+| [`explain.rs`](../src/explain.rs) | Says where time and money went, and why a run went wrong | the trace format |
 | [`tools/`](../src/tools) | File tools confined to one directory | `Tool` |
 
 The [`anthropic`](https://crates.io/crates/anthropic) crate handles HTTP, credentials, streaming and the

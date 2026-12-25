@@ -1,0 +1,37 @@
+DEVELOPMENT
+200 runs for each fault. Share in which the right cause, tool and turn come first.
+
+                            last error   older trace     trace now
+No fault                         14.5%         99.5%        100.0%
+API refuses requests              0.0%          0.0%        100.0%
+Process killed in a tool        100.0%        100.0%        100.0%
+Reply cut off                     0.0%        100.0%        100.0%
+Same call in a loop              17.0%        100.0%        100.0%
+Tool always fails               100.0%        100.0%        100.0%
+Approval denied                  50.5%        100.0%        100.0%
+Slow tool                         0.0%         94.0%         94.0%
+Slow approval                     0.0%         89.0%         89.0%
+Slow reply                        0.0%         93.5%         94.0%
+Huge tool output                  0.0%         94.0%         94.0%
+Cache not reused                  0.0%        100.0%        100.0%
+API busy, SDK repeats             0.0%          0.0%          0.0%
+Tool returns wrong data           0.0%          0.0%          0.0%
+
+TEST
+200 runs for each fault. Share in which the right cause, tool and turn come first.
+
+                            last error   older trace     trace now
+No fault                          9.5%         99.5%        100.0%
+API refuses requests              0.0%          0.0%        100.0%
+Process killed in a tool        100.0%        100.0%        100.0%
+Reply cut off                     0.0%        100.0%        100.0%
+Same call in a loop              18.5%        100.0%        100.0%
+Tool always fails               100.0%        100.0%        100.0%
+Approval denied                  59.0%        100.0%        100.0%
+Slow tool                         0.0%         96.5%         96.5%
+Slow approval                     0.0%         89.0%         89.0%
+Slow reply                        0.0%         93.5%         94.0%
+Huge tool output                  0.0%         94.0%         94.0%
+Cache not reused                  0.0%        100.0%        100.0%
+API busy, SDK repeats             0.0%          0.0%          0.0%
+Tool returns wrong data           0.0%          0.0%          0.0%

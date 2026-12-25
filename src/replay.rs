@@ -111,6 +111,8 @@ enum TraceEvent {
         turn: u32,
         message: TraceMessage,
     },
+    /// Left out: the text of an error can name internal systems.
+    RequestFailed {},
     /// The name of a person can be in it, so nothing of it is published.
     ApprovalDecided {},
     ToolStarted {
@@ -198,7 +200,7 @@ impl Replay {
                 TraceEvent::ModelReply { turn, message } => {
                     replay.steps.push(reply(at_ms, turn, message, redactor));
                 }
-                TraceEvent::ApprovalDecided {} => {}
+                TraceEvent::RequestFailed {} | TraceEvent::ApprovalDecided {} => {}
                 TraceEvent::ToolStarted { id, effect } => {
                     effects.insert(id, effect);
                 }

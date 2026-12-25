@@ -28,3 +28,5 @@ jobs:
           status=0
           cargo run --locked --bin verify-trace -- changed.jsonl "$head" || status=$?
           [ "$status" -eq 1 ]
+      - name: Planted faults are found as often as in the saved result
+        run: cargo run --locked --release --example planted_faults -- test | diff <(sed '1,/^TEST/d' results/planted-faults.txt) -

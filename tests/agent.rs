@@ -13,7 +13,7 @@ use ai_harness::{
     tools::{ListDir, ReadFile, Root, WriteFile},
 };
 use anthropic::{
-    transport::mock::MockHttpClient,
+    transport::{TransportError, mock::MockHttpClient},
     types::messages::{Message, StopReason, ToolUseBlockParam},
 };
 use async_trait::async_trait;
@@ -586,4 +586,32 @@ async fn a_trace_can_be_replayed() {
         replayed.last_request().json(),
         original.last_request().json()
     );
+}
+
+#[tokio::test(start_paused = true)]
+async fn failed_requests_are_in_the_trace() {
+    let api = MockHttpClient::new();
+    let reset = || TransportError::io(io::Error::other("connection reset"));
+    api.push_events_then_error(Vec::<(&str, Value)>::new(), reset());
+    api.push_json(400, json!({"type": "error", "error": {"type": "invalid_request_error", "message": "No credit"}}));
+    let trace = Buffer::default();
+    let agent = Agent::new(api.client(), Registry::new(), Config::default());
+    let result = agent.trace(Trace::to_writer(trace.clone())).run("Hi").await;
+
+    assert!(matches!(result, Err(HarnessError::Call(_))));
+    let events = trace.events();
+    let failed: Vec<_> = events
+        .iter()
+        .filter(|event| event["event"] == "request_failed")
+        .collect();
+    assert_eq!(failed.len(), 2);
+    assert_eq!(
+        (&failed[0]["turn"], &failed[0]["will_retry"]),
+        (&json!(1), &json!(true))
+    );
+    assert_eq!(failed[1]["will_retry"], false);
+    assert!(failed[1]["error"].as_str().unwrap().contains("No credit"));
+    // The pause before the second try is in the trace, although the clock on the wall didn't move.
+    let ms = |event: &Value| event["ts_ms"].as_u64().unwrap();
+    assert!(ms(failed[1]) - ms(failed[0]) >= 1_000);
 }
