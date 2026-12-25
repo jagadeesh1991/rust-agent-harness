@@ -74,11 +74,14 @@ Added because a program can check the result, and because they strengthen a use 
 **Governance** has its own document: [seven modules and a review of the engine](GOVERNANCE.md). They are built with the use
 cases, not at the end, because an audit trail or a policy can hardly be added afterwards.
 
+**Finance data engineering** gives the factory its work: [five projects and 50 issues](FINANCE.md). The first two can be built
+before the factory exists.
+
 **Later, if a phase finishes early:** an agent that writes fuzz targets, C to Rust migration, performance tuning with
 benchmarks as the judge, output forced into a grammar, code checked by a verifier such as Kani.
 
-**The rule against sprawl:** nothing from this section starts before the code search tool (U1) is public, except J2 and G4,
-which need no model.
+**The rule against sprawl:** nothing from this section starts before the code search tool (U1) is public, except J2, G4
+and the finance projects K1 and K2, which need no model.
 
 ## Phases
 
@@ -87,7 +90,7 @@ which need no model.
 | 3 | Step 1 and U1, with C6, J2, J4, J5 | A stranger adds the MCP server in five minutes, and an agent with it is compared with an agent with grep |
 | 4 | U3, with G4, J1, J6 | At least 30 attacks; the share that succeeds with each defense switched off, one at a time |
 | 5 | U2, with F5, J7 | At least 20 real upgrades; the share that builds, with time and tokens for each |
-| 6 | U4 and U6, with A5, F6, J3 | Ten issues from start to finish, all failures shown; several agents against one with the same tokens |
+| 6 | U4 and U6, with A5, F6, J3 | 50 issues in five [finance projects](FINANCE.md), all failures shown; several agents against one with the same tokens |
 | 7 | One training experiment | A small model tuned on successful runs, compared with a better prompt |
 
 ## What each use case publishes
@@ -100,7 +103,7 @@ which need no model.
 
 ## Prompt to refine this plan
 
-Paste this into Claude, with this file, `docs/GOVERNANCE.md` and `docs/PLAN.md` attached or the repository connected.
+Paste this into Claude, with this file, `docs/GOVERNANCE.md`, `docs/FINANCE.md` and `docs/PLAN.md` attached or the repository connected.
 
 ```text
 You are a staff-level AI engineer who has hired for AI engineering roles. Help me refine a portfolio plan.
@@ -112,7 +115,7 @@ ABOUT THE PROJECT
 - Exists: an agent harness on the Claude Messages API (approval, ordering, retries, limits, traces), an eval
   library with a regression gate, and six code searches measured on ripgrep. A static site presents them.
 - Budget: zero for now. Free local models are fine. Say clearly what a budget would change.
-- Attached: NEXT.md (the proposal), GOVERNANCE.md and PLAN.md (the original plan).
+- Attached: NEXT.md (the proposal), GOVERNANCE.md, FINANCE.md and PLAN.md (the original plan).
 
 STEP 1. ASK
 Ask me up to 7 questions, all at once, whose answers would change the plan. Cover: the job titles and companies I
