@@ -119,7 +119,7 @@ that can't be compared.
 
 | # | Module | Build | Question | Phase |
 |---|---|---|---|---|
-| G1 | Prompt injection tests | Attacks hidden in code, issues and documents | Share of attacks that succeed, before and after | 4 |
+| G1 | Prompt injection tests | Attacks hidden in code, issues and documents | Share of attacks that succeed, before and after | [done](ATTACKS.md) |
 | G2 | Sandboxing | No secrets inside, network limited to an allowlist | Can a hostile build script get out? | 3 |
 | G3 | Least privilege | Read, write and publish in separate agents | What can a hijacked agent still do? | 4 |
 
@@ -231,6 +231,6 @@ sites. Use the AI Gateway budget and a limit on concurrent containers for this p
 | The site: static pages on Cloudflare's free plan | Live runs in a container |
 | Retrieval scores in phase 2 (recall@k), with local embeddings and reranking | Scoring the final answers with Claude |
 | The eval runner, graders and CI gate of phase 1 | Results about Claude's quality, and the LLM judge |
-| Sandbox and injection tests with scripted replies | How often a real model is fooled |
+| Injection tests with a small local model | How often a large model is fooled |
 
 Phase 2's retrieval part is the first place where real, measured results are possible for free.

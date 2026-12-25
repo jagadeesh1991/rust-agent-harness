@@ -7,8 +7,8 @@ The loop itself is short. This project is about everything around it that decide
 be trusted: what runs in parallel, what needs approval, what may be retried, when to stop, and how to
 prove afterwards what happened.
 
-> **Status.** The engine works and has 34 tests, which run against the SDK's mock API. It has not yet been
-> run against the live Claude API. It is phase 0 of a [larger plan](docs/PLAN.md): a public reference
+> **Status.** The engine works and has 34 tests, which run against the SDK's mock API. A small local model has
+> run in it [819 times](docs/ATTACKS.md). It has not yet been run against the live Claude API. It is phase 0 of a [larger plan](docs/PLAN.md): a public reference
 > for building software with AI agents.
 
 ## See it work, without an API key
@@ -122,6 +122,7 @@ descriptions. `EFFECT` has no default, because it decides how the tool is treate
 | [Architecture](docs/ARCHITECTURE.md) | How the parts fit together, the guarantees, and what happens when something fails |
 | [Decisions](docs/DECISIONS.md) | Why it is built this way, and what was rejected |
 | [Traces and replays](docs/TRACES.md) | The two file formats, redaction, and how to publish a run |
+| [Attack range](docs/ATTACKS.md) | 108 attacks on a real local model, and what each defense stops |
 | [Plan](docs/PLAN.md) | The larger project: RAG, agents, several agents, evals, security, a software factory |
 | [Governance](docs/GOVERNANCE.md) | A review against the OWASP risks for agents, and what is planned |
 | [Finance projects](docs/FINANCE.md) | Five data engineering projects for the software factory |

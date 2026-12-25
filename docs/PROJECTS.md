@@ -40,7 +40,7 @@ Rust sets this portfolio apart, but it doesn't show that skill.
 | 9 | **Text-to-SQL** on the [journal engine](FINANCE.md) | 4 | Same rows as the reference query; no write gets through | Local model | Planned |
 | 10 | **Document extraction:** invoice to journal entry | 6 | Fields right; wrong entries posted | Local model | Planned |
 | 11 | **Answers with citations** that can say "I don't know" | 6 | Citation supports the answer; refusals on questions without one | Local model | Search part works |
-| 12 | **Attack range** for prompt injection | 4 | Attacks that succeed with each defense off | Local model | Planned |
+| 12 | **Attack range** for prompt injection | 4 | Attacks that succeed with each defense | Local model | [Works, measured](ATTACKS.md) |
 | 13 | **Agent reliability:** the same task k times | 2 | Share solved every time, not once | Local model | Planned |
 | 14 | **Local model benchmark** | 4 | Tokens per second, quality, memory | Local model | Planned |
 | 15 | **Coding agent:** upgrades a dependency | 3 | Compiler and tests | Local model, better Claude | Engine works |

@@ -42,7 +42,7 @@ The engine against the OWASP list, by reading its code and tests. This is a self
 
 | Risk | State | Why |
 |---|---|---|
-| ASI01 Goal hijack | Partly | Hostile text can change what the model wants, but not what the tools allow. The scripted demo shows it. No attack was tested on a real model |
+| ASI01 Goal hijack | Partly | Hostile text can change what the model wants, but not what the tools allow. In the [attack range](ATTACKS.md), a small local model obeyed most attacks; rules in code and a test stopped them, but often the task wasn't done either |
 | ASI02 Tool misuse | Partly | Inputs are checked, and changes need approval. An allowed tool can still be used for the wrong purpose |
 | ASI03 Identity and privilege | Open | The agent runs with all rights of the person who starts it |
 | ASI04 Supply chain | Partly | Versions are fixed in `Cargo.lock`. No check for known vulnerabilities. No outside tools can be loaded yet |

@@ -7,7 +7,7 @@
 
 The project shows an agent loop, an eval library, and measured code search. Three things keep it from being convincing:
 
-1. **No real model has run in it.** Agent results are scripted, because the budget is zero.
+1. **No large model has run in it.** The budget is zero. A small local model has, in the [attack range](ATTACKS.md).
 2. **Nobody can use it for their own work.** It is a study, not a tool.
 3. **Techniques stand alone.** Employers hire people who combine them and defend the trade-offs.
 
