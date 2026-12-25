@@ -111,6 +111,7 @@ that can't be compared.
 | F2 | LLM judge | A judge checked against your own labels | How often does it agree with you? | 1 |
 | F3 | Regression gate | CI fails when a score drops | Does it catch a planted regression? | 1 |
 | F4 | Observability | OpenTelemetry traces with cost per step | Where do time and money go? | 3 |
+| F7 | LLM gateway | Retries, a second model, budgets; against simulated outages | Which requests are lost when a model fails? | done |
 
 ### G. Security
 
