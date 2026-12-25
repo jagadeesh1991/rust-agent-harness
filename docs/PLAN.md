@@ -113,6 +113,7 @@ that can't be compared.
 | F4 | Observability | OpenTelemetry traces with cost per step | Where do time and money go? | 3 |
 | F7 | LLM gateway | Retries, a second model, budgets; against simulated outages | Which requests are lost when a model fails? | done |
 | F8 | Semantic cache | Reuses answers to similar questions; refuses risky matches | How often is a reused answer wrong? | done |
+| F9 | Guardrails | Hides secrets and personal data before a request leaves | What still gets through? | done |
 
 ### G. Security
 
