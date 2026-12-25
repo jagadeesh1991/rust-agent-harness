@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.94.1"
 description = "A small, tested agent harness on the Claude Messages API"
 license = "MIT"
-repository = "https://github.com/jagadeesh1991/ai-harness"
+repository = "https://github.com/jagadeesh1991/rust-agent-harness"
 default-run = "ai-harness"
 
 [dependencies]

@@ -36,7 +36,7 @@ Rust sets this portfolio apart, but it doesn't show that skill.
 | 5 | **LLM gateway:** routing, fallback, retries, budgets | 4 | Injected failures; requests lost, budget overrun | Nothing | Next |
 | 6 | **Semantic cache** that refuses unsafe hits | 4 | Wrong hits against cost saved, over all thresholds | Nothing | Planned |
 | 7 | **Guardrails:** secrets and personal data | 5 | Planted secrets caught, false alarms | Nothing | Planned |
-| 8 | **Tracing:** cost, latency, cause of failure | 5 | Planted faults found | Nothing | Partly, in `ai-harness` |
+| 8 | **Tracing:** cost, latency, cause of failure | 5 | Planted faults found | Nothing | Partly, in `rust-agent-harness` |
 | 9 | **Text-to-SQL** on the [journal engine](FINANCE.md) | 4 | Same rows as the reference query; no write gets through | Local model | Planned |
 | 10 | **Document extraction:** invoice to journal entry | 6 | Fields right; wrong entries posted | Local model | Planned |
 | 11 | **Answers with citations** that can say "I don't know" | 6 | Citation supports the answer; refusals on questions without one | Local model | Search part works |
@@ -82,6 +82,6 @@ a page that says what failed, and a link on nayamgrid.com.
 | Repository | Projects |
 |---|---|
 | `agent-patterns` | 1 to 4, 5 to 7, 11 to 14, 16, 18 to 20, one crate each |
-| `ai-harness` | The engine, 8 |
+| `rust-agent-harness` | The engine, 8 |
 | `software-factory` (later) | 15, 17 |
 | `factory-sandbox` | The journal engine that 9 and 10 use |

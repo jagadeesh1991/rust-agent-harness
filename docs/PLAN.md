@@ -40,11 +40,11 @@ Five in total: this one and four new ones.
 
 | Repository | Holds | Why it is separate |
 |---|---|---|
-| `ai-harness` (exists) | The engine: loop, tools, approval, limits, traces. Later: memory, sub-agents, MCP, resume | A library with its own versions; the others depend on it |
+| `rust-agent-harness` (crate `ai-harness`, exists) | The engine: loop, tools, approval, limits, traces. Later: memory, sub-agents, MCP, resume | A library with its own versions; the others depend on it |
 | `agent-patterns` | One Cargo workspace, one small crate per technique, plus the shared eval runner and results | The reference. One repository keeps the comparisons on the same data |
 | `software-factory` | The flagship: issue in, reviewed pull request out | A product with its own releases and permissions |
 | `factory-sandbox` | A small, real Rust project that the factory works on | Its issues and pull requests are the public evidence. The factory's token reaches only this repository |
-| `agents-site` | The site at `agents.nayamgrid.com`: pages, trace viewer, live-run gateway | Deploys on its own schedule and holds the Cloudflare configuration |
+| `nayamgrid-agents` | The site at `agents.nayamgrid.com`: pages, trace viewer, live-run gateway | Deploys on its own schedule and holds the Cloudflare configuration |
 
 A repository per technique would look like more, but it would mean many thin repositories and results
 that can't be compared.
