@@ -3,7 +3,7 @@
 Governance answers three questions about an AI system: who decides what it may do, how do we know what it did, and what
 happens when it goes wrong? Documents alone can't answer them. So each topic here is something to build, with a test.
 
-**Status:** J2 works: see [how to check a trace](TRACES.md#check-that-a-trace-is-unchanged). The others are planned. The [risk review](#risk-review-of-ai-harness) below describes the engine as it is today.
+**Status:** J2 works: see [how to check a trace](TRACES.md#check-that-a-trace-is-unchanged). J8 is measured. The others are planned. The [risk review](#risk-review-of-ai-harness) below describes the engine as it is today.
 
 ## Modules
 
