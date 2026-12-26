@@ -16,6 +16,7 @@ happens when it goes wrong? Documents alone can't answer them. So each topic her
 | J5 | Data and licenses | Find personal data before it reaches a model; check the licenses of code, data and models | How much gets through? | 3 |
 | J6 | Incident response | A stop switch, an alarm on unusual behavior, a report made from the trace | How long from alarm to stop, and what still ran? | 4 |
 | J7 | Change control | A new model or prompt version must pass the evals before use, and can be rolled back | Is a worse version stopped? | 5 |
+| J8 | Earned permissions | An agent may act alone for a kind of work after enough checked results, and loses that with a mistake | How much approval work is saved, and what gets through? [Measured](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/invoice-agent) | 6 |
 
 **J2 is built.** A test changes every single byte of a trace, one at a time, and each change is noticed. It also records who
 approved or denied each change. The link to a commit is a line that the program prints; nothing forces people to add it.

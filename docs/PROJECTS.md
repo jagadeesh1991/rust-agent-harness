@@ -38,7 +38,7 @@ Rust sets this portfolio apart, but it doesn't show that skill.
 | 7 | **Guardrails:** secrets and personal data | 5 | Planted secrets caught, false alarms | Nothing | [Works, measured](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/guardrails) |
 | 8 | **Tracing:** cost, latency, cause of failure | 5 | Planted faults found | Nothing | [Works, measured](TRACES.md#explain-a-run) |
 | 9 | **Text-to-SQL** on the [journal engine](FINANCE.md) | 4 | Same rows as the reference query; no write gets through | Local model | Planned |
-| 10 | **Document extraction:** invoice to journal entry | 6 | Fields right; wrong entries posted | Local model | Planned |
+| 10 | **Document extraction:** invoice to journal entry | 6 | Fields right; wrong entries posted | Local model | [Measured on plain text](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/invoice-agent), with permissions that the agent earns. No scans or PDF files yet |
 | 11 | **Answers with citations** that can say "I don't know" | 6 | Citation supports the answer; refusals on questions without one | Local model | Search part works |
 | 12 | **Attack range** for prompt injection | 4 | Attacks that succeed with each defense | Local model | [Works, measured](ATTACKS.md) |
 | 13 | **Agent reliability:** the same task k times | 2 | Share solved every time, not once | Local model | Planned |
