@@ -67,6 +67,7 @@ Added because a program can check the result, and because they strengthen a use 
 |---|---|---|---|---|
 | A5 | Small model first | Use a cheap model, and a stronger one only when a check fails | Cost per solved task | U6, needs a budget |
 | C6 | Agent instructions | The same tasks with no `CLAUDE.md`, a short one and a long one | Do they help, and what do they cost? | Step 1 |
+| C7 | Code migration | Old C to Rust, checked by example tests or by a search for differences | When may a rewrite be accepted? [Measured](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/old-to-rust) | Done early |
 | F5 | Agents that cheat | Tasks where editing the test or fixing the answer in the code is the easy way out | How often does it happen, and which check catches it? | U2 |
 | F6 | Tests that find bugs | An agent writes tests; bugs planted in the code measure them (mutation testing) | Share of planted bugs caught | U6, quality gates |
 | G4 | Tool supply chain | A scanner for MCP servers and skills: hidden instructions, too many rights, changes after approval | Attacks caught, false alarms | U3 |
@@ -78,7 +79,7 @@ cases, not at the end, because an audit trail or a policy can hardly be added af
 **Finance data engineering** gives the factory its work: [five projects and 50 issues](FINANCE.md). The journal entry
 engine (K1) works, and reconciliation (K2) can be built before the factory exists.
 
-**Later, if a phase finishes early:** an agent that writes fuzz targets, C to Rust migration, performance tuning with
+**Later, if a phase finishes early:** an agent that writes fuzz targets, performance tuning with
 benchmarks as the judge, output forced into a grammar, code checked by a verifier such as Kani.
 
 **The rule against sprawl:** nothing from this section starts before the code search tool (U1) is public, except J2, G4

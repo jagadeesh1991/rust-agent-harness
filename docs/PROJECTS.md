@@ -50,6 +50,10 @@ Rust sets this portfolio apart, but it doesn't show that skill.
 | 19 | **Several agents** research a question | 4 | Against one agent with the same tokens | Claude budget | Planned |
 | 20 | **Fine-tuning against a better prompt** | 5 | Same test set, cost and data needed | GPU time | Planned |
 
+**Built in addition:** [old code to Rust](https://github.com/jagadeesh1991/agent-patterns/tree/HEAD/crates/old-to-rust). No list names it, but moving old finance code is a real need, and the old program is a
+perfect reference to check an agent against. Of 104 rewrites that passed example tests, 33 were wrong. With a search for differences, 80
+of 120 were accepted, and no difference was found in them.
+
 **Left out:** voice agents (4 of 6), and image and video apps, because they don't help to build software. Training a
 model from scratch shows other skills than these.
 
